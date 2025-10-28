@@ -50,9 +50,10 @@ export function AnimatedBackground() {
     const fps = 12
     const frameDelay = 1000 / fps
     let lastFrameTime = 0
+    let animationId: number
 
     function animate(currentTime: number) {
-      requestAnimationFrame(animate)
+      animationId = requestAnimationFrame(animate)
 
       const timeSinceLastFrame = currentTime - lastFrameTime
       if (timeSinceLastFrame < frameDelay) return
@@ -100,10 +101,11 @@ export function AnimatedBackground() {
       })
     }
 
-    requestAnimationFrame(animate)
+    animationId = requestAnimationFrame(animate)
 
     return () => {
       window.removeEventListener('resize', resizeCanvas)
+      cancelAnimationFrame(animationId)
     }
   }, [])
 
