@@ -35,22 +35,25 @@ export function AnimatedBackground() {
     }
 
     function createStreak(): Streak {
-      const angle = Math.random() * Math.PI * 2
       const edge = Math.floor(Math.random() * 4)
-      let x: number, y: number
+      let x: number, y: number, angle: number
       
       if (edge === 0) {
         x = Math.random() * canvas!.width
         y = -50
+        angle = Math.PI / 2 + (Math.random() - 0.5) * Math.PI / 3
       } else if (edge === 1) {
         x = canvas!.width + 50
         y = Math.random() * canvas!.height
+        angle = Math.PI + (Math.random() - 0.5) * Math.PI / 3
       } else if (edge === 2) {
         x = Math.random() * canvas!.width
         y = canvas!.height + 50
+        angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI / 3
       } else {
         x = -50
         y = Math.random() * canvas!.height
+        angle = 0 + (Math.random() - 0.5) * Math.PI / 3
       }
       
       return {
