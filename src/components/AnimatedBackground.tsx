@@ -115,12 +115,12 @@ export function AnimatedBackground() {
         streak.x += Math.cos(streak.angle) * streak.speed
         streak.y += Math.sin(streak.angle) * streak.speed
 
-        const buffer = 300
+        const buffer = streak.length + 50
         if (
-          streak.x < -buffer ||
-          streak.x > canvas!.width + buffer ||
-          streak.y < -buffer ||
-          streak.y > canvas!.height + buffer
+          streak.x + streak.length < -buffer ||
+          streak.x - streak.length > canvas!.width + buffer ||
+          streak.y + streak.length < -buffer ||
+          streak.y - streak.length > canvas!.height + buffer
         ) {
           Object.assign(streak, createStreak())
         }
