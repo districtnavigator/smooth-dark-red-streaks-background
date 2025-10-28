@@ -36,13 +36,30 @@ export function AnimatedBackground() {
 
     function createStreak(): Streak {
       const angle = Math.random() * Math.PI * 2
+      const edge = Math.floor(Math.random() * 4)
+      let x: number, y: number
+      
+      if (edge === 0) {
+        x = Math.random() * canvas!.width
+        y = -50
+      } else if (edge === 1) {
+        x = canvas!.width + 50
+        y = Math.random() * canvas!.height
+      } else if (edge === 2) {
+        x = Math.random() * canvas!.width
+        y = canvas!.height + 50
+      } else {
+        x = -50
+        y = Math.random() * canvas!.height
+      }
+      
       return {
-        x: Math.random() * canvas!.width,
-        y: Math.random() * canvas!.height,
+        x,
+        y,
         length: 100 + Math.random() * 200,
-        speed: 2 + Math.random() * 4,
+        speed: 6 + Math.random() * 8,
         angle: angle,
-        opacity: 0.3 + Math.random() * 0.4,
+        opacity: 0.4 + Math.random() * 0.5,
         width: 2 + Math.random() * 3
       }
     }
@@ -64,6 +81,9 @@ export function AnimatedBackground() {
       ctx!.fillRect(0, 0, canvas!.width, canvas!.height)
 
       streaks.forEach((streak) => {
+        ctx!.shadowBlur = 20
+        ctx!.shadowColor = `oklch(0.35 0.15 25 / ${streak.opacity})`
+        
         const gradient = ctx!.createLinearGradient(
           streak.x,
           streak.y,
@@ -87,14 +107,17 @@ export function AnimatedBackground() {
         )
         ctx!.stroke()
 
+        ctx!.shadowBlur = 0
+
         streak.x += Math.cos(streak.angle) * streak.speed
         streak.y += Math.sin(streak.angle) * streak.speed
 
+        const buffer = 300
         if (
-          streak.x < -streak.length ||
-          streak.x > canvas!.width + streak.length ||
-          streak.y < -streak.length ||
-          streak.y > canvas!.height + streak.length
+          streak.x < -buffer ||
+          streak.x > canvas!.width + buffer ||
+          streak.y < -buffer ||
+          streak.y > canvas!.height + buffer
         ) {
           Object.assign(streak, createStreak())
         }
